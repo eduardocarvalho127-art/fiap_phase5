@@ -2,7 +2,7 @@
   "apiVersion": "dashboard.grafana.app/v2",
   "kind": "Dashboard",
   "metadata": {
-    "name": "fiap4-http-metrics-v2"
+    "name": "solidarytech-http-metrics-v2"
   },
   "spec": {
     "annotations": [
@@ -1653,7 +1653,7 @@
     },
     "preload": false,
     "tags": [
-      "fiap-phase4",
+      "solidarytech-phase5",
       "microservices",
       "http",
       "prometheus"
@@ -1678,7 +1678,7 @@
       "timezone": "browser",
       "to": "now"
     },
-    "title": "FIAP Phase 4 - HTTP Metrics (Go + Flask)",
+    "title": "SolidaryTech Phase 5 - HTTP Metrics (Go + Flask)",
     "variables": [
       {
         "kind": "DatasourceVariable",

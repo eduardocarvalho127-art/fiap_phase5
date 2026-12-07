@@ -37,7 +37,7 @@ alertmanager:
 #            send_resolved: true
 #      - name: 'self-heal-gh'
 #        webhook_configs:
-#          - url: 'https://api.github.com/repos/rmvinicius/fiap-phase4/dispatches/fiap-5xx-alert'
+#          - url: 'https://api.github.com/repos/rmvinicius/solidarytech-phase5/dispatches/fiap-5xx-alert'
 #            http_config:
 #              authorization:
 #                type: Bearer
@@ -117,7 +117,7 @@ extraScrapeConfigs: |
 #serverFiles:
 #  alerting_rules.yml:
 #    groups:
-#      - name: fiap-phase4.errors
+#      - name: solidarytech-phase5.errors
 #        rules:
 #          - alert: High5xxErrorRate
 #            expr: >
@@ -137,4 +137,4 @@ extraScrapeConfigs: |
 #            annotations:
 #              summary: "High 5xx error rate on {{ $labels.service }}"
 #              description: "5xx error rate is {{ $value | printf \"%.2%%\" }} (> 5%) over the last 5 minutes, sustained for 2m."
-#              runbook_url: "https://github.com/rmvinicius/fiap-phase4/blob/main/.github/workflows/runbook-alertmanager.yml"
+#              runbook_url: "https://github.com/rmvinicius/solidarytech-phase5/blob/main/.github/workflows/runbook-alertmanager.yml"

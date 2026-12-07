@@ -747,7 +747,7 @@
   ],
   "refresh": "30s",
   "schemaVersion": 39,
-  "tags": ["fiap-phase4", "cluster", "nodepool", "resources", "prometheus"],
+  "tags": ["solidarytech-phase5", "cluster", "nodepool", "resources", "prometheus"],
   "templating": {
     "list": [
       {
@@ -779,7 +779,7 @@
   "time": { "from": "now-30m", "to": "now" },
   "timepicker": {},
   "timezone": "browser",
-  "title": "FIAP Phase 4 - Cluster Metrics (Nodepool & Resources)",
-  "uid": "fiap4-cluster-metrics",
+  "title": "SolidaryTech Phase 5 - Cluster Metrics (Nodepool & Resources)",
+  "uid": "solidarytech-cluster-metrics",
   "version": 1
 }

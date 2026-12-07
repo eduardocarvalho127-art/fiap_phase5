@@ -549,7 +549,7 @@
       "timezone": "browser",
       "to": "now"
     },
-    "title": "FIAP Phase 4 - Logs (Loki)",
+    "title": "SolidaryTech Phase 5 - Logs (Loki)",
     "variables": [
       {
         "kind": "QueryVariable",

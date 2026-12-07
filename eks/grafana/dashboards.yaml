@@ -13,7 +13,7 @@ data:
       "apiVersion": "dashboard.grafana.app/v2",
       "kind": "Dashboard",
       "metadata": {
-        "name": "fiap4-http-metrics-v2"
+        "name": "solidarytech-http-metrics-v2"
       },
       "spec": {
         "annotations": [
@@ -1664,7 +1664,7 @@ data:
         },
         "preload": false,
         "tags": [
-          "fiap-phase4",
+          "solidarytech-phase5",
           "microservices",
           "http",
           "prometheus"
@@ -1689,7 +1689,7 @@ data:
           "timezone": "browser",
           "to": "now"
         },
-        "title": "FIAP Phase 4 - HTTP Metrics (Go + Flask)",
+        "title": "SolidaryTech Phase 5 - HTTP Metrics (Go + Flask)",
         "variables": [
           {
             "kind": "DatasourceVariable",
@@ -2577,7 +2577,7 @@ data:
       ],
       "refresh": "30s",
       "schemaVersion": 39,
-      "tags": ["fiap-phase4", "cluster", "nodepool", "resources", "prometheus"],
+      "tags": ["solidarytech-phase5", "cluster", "nodepool", "resources", "prometheus"],
       "templating": {
         "list": [
           {
@@ -2609,8 +2609,8 @@ data:
       "time": { "from": "now-30m", "to": "now" },
       "timepicker": {},
       "timezone": "browser",
-      "title": "FIAP Phase 4 - Cluster Metrics (Nodepool & Resources)",
-      "uid": "fiap4-cluster-metrics",
+      "title": "SolidaryTech Phase 5 - Cluster Metrics (Nodepool & Resources)",
+      "uid": "solidarytech-cluster-metrics",
       "version": 1
     }
 ---
@@ -2629,7 +2629,7 @@ data:
       "apiVersion": "dashboard.grafana.app/v2",
       "kind": "Dashboard",
       "metadata": {
-        "name": "fiap4-services-metrics"
+        "name": "solidarytech-services-metrics"
       },
       "spec": {
         "annotations": [
@@ -4094,7 +4094,7 @@ data:
         },
         "preload": false,
         "tags": [
-          "fiap-phase4",
+          "solidarytech-phase5",
           "services",
           "cpu",
           "memory",
@@ -4121,7 +4121,7 @@ data:
           "timezone": "browser",
           "to": "now"
         },
-        "title": "FIAP Phase 4 - Services Metrics (CPU / Memory / Network)",
+        "title": "SolidaryTech Phase 5 - Services Metrics (CPU / Memory / Network)",
         "variables": [
           {
             "kind": "DatasourceVariable",
@@ -4853,7 +4853,7 @@ data:
           "timezone": "browser",
           "to": "now"
         },
-        "title": "FIAP Phase 4 - Logs (Loki)",
+        "title": "SolidaryTech Phase 5 - Logs (Loki)",
         "variables": [
           {
             "kind": "QueryVariable",
