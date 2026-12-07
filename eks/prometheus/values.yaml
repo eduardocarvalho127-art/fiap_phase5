@@ -4,8 +4,8 @@ alertmanager:
     enabled: true
     accessModes:
       - ReadWriteOnce
-    storageClass: "local-path"
-    storageClassName: "local-path"
+    storageClass: "gp3"
+    storageClassName: "gp3"
     size: 2Gi
 # Configurar as regras de alertas via helm
 #  alertmanager.yml:
@@ -68,7 +68,7 @@ server:
     accessModes:
       - ReadWriteOnce
     size: 8Gi
-    storageClass: "local-path"
+    storageClass: "gp3"
   service:
     type: ClusterIP
     servicePort: 80

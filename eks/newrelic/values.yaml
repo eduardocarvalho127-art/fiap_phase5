@@ -72,7 +72,7 @@ global:
   cluster: eks-tcc-eduardo
 
   # -- The license key for your New Relic Account. This will be preferred configuration option if both `licenseKey` and `customSecret` are specified.
-  licenseKey: 0D17D1CF5E62DBE5623A217AB97F527CAFC918679B76883B37A03A3344C733F8
+  licenseKey: ""
   # -- The license key for your New Relic Account. This will be preferred configuration option if both `insightsKey` and `customSecret` are specified.
   insightsKey: ""
   # -- Name of the Secret object where the license key is stored

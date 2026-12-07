@@ -85,6 +85,18 @@ jobs:
 
       - name: 📦 Install New Relic
         working-directory: eks/newrelic
+        env:
+          NEW_RELIC_LICENSE_KEY: ${{ secrets.NEW_RELIC_LICENSE_KEY }}
+          EKS_CLUSTER_NAME: ${{ secrets[format('EKS_CLUSTER_NAME_{0}', needs.changes.outputs.environment)] }}
         run: |
-          helm upgrade --install newrelic-bundle newrelic/nri-bundle --namespace ${{ env.NAMESPACE }} --create-namespace --values values.yaml
+          if [ -z "$NEW_RELIC_LICENSE_KEY" ]; then
+            echo "ERROR: NEW_RELIC_LICENSE_KEY secret is empty!"
+            exit 1
+          fi
+          helm upgrade --install newrelic-bundle newrelic/nri-bundle \
+            --namespace ${{ env.NAMESPACE }} \
+            --create-namespace \
+            --values values.yaml \
+            --set global.licenseKey="$NEW_RELIC_LICENSE_KEY" \
+            --set global.cluster="${EKS_CLUSTER_NAME:-eks-solidarytech}"
           kubectl apply -f instrumentation.yaml

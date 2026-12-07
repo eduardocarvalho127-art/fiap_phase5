@@ -15,7 +15,7 @@ tempo:
 persistence:
   enabled: true
   enableStatefulSetAutoDeletePVC: false
-  storageClassName: "local-path"
+  storageClassName: "gp3"
   accessModes:
     - ReadWriteOnce
   size: 5Gi

@@ -28,7 +28,7 @@ persistence:
   type: pvc
   accessModes:
     - ReadWriteOnce
-  storageClassName: local-path
+  storageClassName: gp3
   size: 10Gi
 
 admin:
@@ -38,9 +38,8 @@ admin:
 
 grafana.ini:
   server:
-    domain: a00b45d2da9f343b3973669f2daeddc5-1608810677.us-east-1.elb.amazonaws.com
-    root_url: "%(protocol)s://%(domain)s/grafana/"
-    serve_from_sub_path: true
+    root_url: "%(protocol)s://%(domain)s/"
+    serve_from_sub_path: false
   database:
     type: postgres
     host: rds-dev-04.ctgx7f3bj3ny.us-east-1.rds.amazonaws.com 

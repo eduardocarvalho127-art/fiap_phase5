@@ -127,10 +127,22 @@ jobs:
 
       - name: 📦 Install Grafana
         working-directory: eks/grafana
+        env:
+          GRAFANA_DB_HOST: ${{ secrets.GRAFANA_DB_HOST }}
+          GRAFANA_DB_USER: ${{ secrets.GRAFANA_DB_USER }}
+          GRAFANA_DB_PASSWORD: ${{ secrets.GRAFANA_DB_PASSWORD }}
         run: |
+          kubectl create namespace ${{ env.NAMESPACE }} --dry-run=client -o yaml | kubectl apply -f -
           kubectl apply -f secrets.yaml
+          if [ -n "$GRAFANA_DB_PASSWORD" ]; then
+            kubectl patch secret grafana-secrets -n ${{ env.NAMESPACE }} --type merge -p "{\"stringData\":{\"postgres-user\":\"${GRAFANA_DB_USER:-grafana}\",\"postgres-password\":\"$GRAFANA_DB_PASSWORD\"}}"
+          fi
           kubectl apply -f dashboards.yaml
-          helm upgrade --install grafana --version 14.4.0 grafana-community/grafana --namespace ${{ env.NAMESPACE }} --create-namespace --values values.yaml
+          HELM_EXTRA_ARGS=""
+          if [ -n "$GRAFANA_DB_HOST" ]; then
+            HELM_EXTRA_ARGS="--set grafana\.ini.database.host=$GRAFANA_DB_HOST"
+          fi
+          helm upgrade --install grafana --version 14.4.0 grafana-community/grafana --namespace ${{ env.NAMESPACE }} --create-namespace --values values.yaml $HELM_EXTRA_ARGS
 
   install-prometheus:
     name: "📦 Install prometheus"
